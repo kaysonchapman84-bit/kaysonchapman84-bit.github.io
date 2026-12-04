@@ -23,15 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Fetch static shelf
-        run: |
-          set -euo pipefail
-          mkdir -p _site
-          while IFS= read -r path; do
-            [ -z "$path" ] && continue
-            mkdir -p "_site/$(dirname "$path")"
-            curl -fsSL --retry 3 "https://meridian-static.vercel.app/$path" -o "_site/$path"
-          done < paths.txt
-          touch _site/.nojekyll
+        run: bash fetch-site.sh _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
