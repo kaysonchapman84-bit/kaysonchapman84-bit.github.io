@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: meridian
+    runtime: static
+    buildCommand: bash fetch-site.sh
+    staticPublishPath: _site
+    envVars:
+      - key: MIRROR_SOURCE
+        value: https://meridian-static.vercel.app
