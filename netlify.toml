@@ -1,0 +1,6 @@
+[build]
+  command = "bash fetch-site.sh"
+  publish = "_site"
+
+[build.environment]
+  MIRROR_SOURCE = "https://meridian-static.vercel.app"
