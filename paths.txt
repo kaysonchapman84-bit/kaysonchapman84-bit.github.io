@@ -63,3 +63,6 @@ hub/terms.html
 hub/terms/index.html
 index.html
 mirrors.json
+play/cs16/index.html
+play/fnv/index.html
+play/mw2/index.html
