@@ -8,6 +8,10 @@ set -euo pipefail
 
 BASE="${MIRROR_SOURCE:-https://meridian-static.vercel.app}"
 OUT="${1:-_site}"
+# A deploy that runs while the host's alias is still propagating can pair an
+# old asset with a new page. The stamp plus no-cache headers force each file to
+# come from the current production build.
+STAMP="$(date +%s)"
 
 rm -rf "$OUT"
 mkdir -p "$OUT"
@@ -17,7 +21,9 @@ while IFS= read -r path; do
   case "$path" in \#*) continue ;; esac
   dest="$OUT/${path#/}"
   mkdir -p "$(dirname "$dest")"
-  curl -fsSL --retry 3 --retry-delay 2 --max-time 60 "$BASE/${path#/}" -o "$dest"
+  curl -fsSL --retry 3 --retry-delay 2 --max-time 60 \
+    -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' \
+    "$BASE/${path#/}?v=$STAMP" -o "$dest"
 done < paths.txt
 
 touch "$OUT/.nojekyll"
