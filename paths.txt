@@ -39,6 +39,7 @@ hub/assets/games/wallpapers/cs16/manifest.json
 hub/assets/games/wallpapers/fnv/manifest.json
 hub/assets/games/wallpapers/mw2/manifest.json
 hub/assets/games/wallpapers/mw3/manifest.json
+hub/art-rotator.js
 hub/credits.html
 hub/credits.js
 hub/game-page.js
