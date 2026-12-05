@@ -52,6 +52,7 @@ hub/games/mw3/index.html
 hub/hub.css
 hub/hub.js
 hub/index.html
+hub/mirror-badge.js
 hub/mirrors.html
 hub/mirrors.js
 hub/mirrors.json
